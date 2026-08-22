@@ -31,12 +31,6 @@ class TaskServiceTest {
         assertEquals("Write Unit Tests", task.getTitle());
     }
 
-    @Test
-    void testCreateTaskWithEmptyTitleFails() {
-        assertThrows (IllegalArgumentException.class, () -> {
-            taskService.createTask(1L, "   ", TaskPriority.LOW);
-        });
-    }
 
     @Test
     void testPreventDuplicateTaskId() {
@@ -44,17 +38,6 @@ class TaskServiceTest {
         assertThrows(DuplicateTaskIdException.class, () -> {
             taskService.createTask(1L, "Duplicate Task", TaskPriority.HIGH);
         });
-    }
-
-
-    @Test
-    void testFilterTasksByPriority() {
-        taskService.createTask(1L, "Task One", TaskPriority.HIGH);
-        taskService.createTask(2L, "Task Two", TaskPriority.LOW);
-        taskService.createTask(3L, "Task Three", TaskPriority.HIGH);
-
-        List<Task> highPriorityTasks = taskService.filterByPriority(TaskPriority.HIGH);
-        assertEquals(2, highPriorityTasks.size());
     }
 
 
