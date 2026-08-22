@@ -1,5 +1,6 @@
-public class Task {
+package main.model;
 
+public class Task {
     private Long id;
     private String title;
     private TaskPriority priority;
@@ -7,11 +8,9 @@ public class Task {
 
     public Task(Long id, String title, TaskPriority priority) {
         this.id = id;
-
         this.title = title;
         this.priority = priority;
         this.status = TaskStatus.PENDING;
-
     }
 
     public Long getId() {
@@ -33,19 +32,17 @@ public class Task {
     }
     public void setPriority(TaskPriority priority) {
         this.priority = priority;
-
     }
 
     public TaskStatus getStatus() {
         return status;
     }
-    public void setCompleted(TaskStatus completed) {
-        this.status = completed;
+    public void setStatus(TaskStatus status) {
+        this.status = status;
     }
 
     @Override
     public String toString() {
-        String task = getStatus() == TaskStatus.COMPLETED ? "Task Completed" : "Task is in Progress";
-        return "ID: " + id + " Title: " + " Priority: " + priority + " " + task;
+        return "Task{id=" + id + ", title='" + title + "', priority=" + priority + ", status=" + status + "}";
     }
 }
